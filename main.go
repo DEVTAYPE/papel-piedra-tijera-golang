@@ -2,15 +2,22 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
+	"rpsweb/handlers"
 )
 
 func main() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hola mundo")
-	})
+
+	router := http.NewServeMux()
+
+	router.HandleFunc("/", handlers.Index)
+	router.HandleFunc("/new", handlers.NewGame)
+	router.HandleFunc("/game", handlers.Game)
+	router.HandleFunc("/play", handlers.Play)
+	router.HandleFunc("/about", handlers.About)
 
 	port := ":8080"
-	http.ListenAndServe(port, nil)
+	log.Fatal(http.ListenAndServe(port, router))
 	fmt.Println("El servidor escuchando en http://localhost:8080")
 }
