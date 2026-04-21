@@ -1,17 +1,25 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
 	"rpsweb/handlers"
 )
 
 func main() {
+	// Obtener el directorio de trabajo absoluto para que los paths
+	// funcionen sin importar desde donde air ejecuta el binario
+	wd, err := os.Getwd()
+	if err != nil {
+		log.Fatal("No se pudo obtener el directorio de trabajo:", err)
+	}
 
 	router := http.NewServeMux()
-	fs := http.FileServer(http.Dir("static"))
 
+	staticDir := filepath.Join(wd, "static")
+	fs := http.FileServer(http.Dir(staticDir))
 	router.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	router.HandleFunc("/", handlers.Index)
@@ -21,6 +29,6 @@ func main() {
 	router.HandleFunc("/about", handlers.About)
 
 	port := ":8080"
+	log.Println("Servidor escuchando en http://localhost" + port)
 	log.Fatal(http.ListenAndServe(port, router))
-	fmt.Println("El servidor escuchando en http://localhost:8080")
 }

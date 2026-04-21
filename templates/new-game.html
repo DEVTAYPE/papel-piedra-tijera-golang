@@ -1,4 +1,21 @@
 {{ template "base" .}} {{define "title"}} Juan taype - inicio {{end}} {{define
 "content"}}
-<h1>nuevo juego</h1>
+
+<section>
+  <div class="container">
+    <div class="row">
+      <h2 class="text-center py-4">Ingrese su nombre:</h2>
+
+      <form action="/game" method="post">
+        <section class="mb-3">
+          <input type="text" name="name" id="name" class="form-control" placeholder="Ingrese su nombre" required />
+        </section>
+        <section class="d-grid gap-2 py-4">
+          <button type="submit" class="btn btn-primary">Jugar</button>
+        </section>
+      </form>
+    </div>
+  </div>
+</section>
+
 {{end}}
